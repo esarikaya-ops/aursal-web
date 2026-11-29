@@ -16,7 +16,7 @@ AURSAL yayıncı sitesi. Statik HTML, derleme adımı yok, GitHub Pages ile yay�
     ├── .nojekyll               GitHub Pages: Jekyll işlemeyi kapatır
     ├── logo.jpg                Screen Translate ikonu
     ├── assets/                 AURSAL logosu + uygulama ikonları
-    ├── kamera-asistani/        Yasal metinler — ÜRETİLİR, elle düzenlenmez
+    ├── kamera-asistani/        Ürün sayfası, rehber ve üretilen yasal metinler
     ├── Aursal Site.dc.html     Tasarım kaynağı (yayınlanmaz, referans)
     ├── support.js              Tasarım kaynağının çalışma zamanı
     └── github.md               Hangi ekran hangi depodan üretildi
@@ -59,15 +59,19 @@ koruyorlar. Üç ayrı `app-ads.txt` var ve bu bilinçlidir.
 
 ## Kamera Asistanı yasal metinleri — üretilir
 
-`kamera-asistani/` **elle düzenlenmez.** Metinlerin tek kaynağı uygulamanın
-deposundaki `docs/legal/`; oradan buraya bir betik taşır:
+`kamera-asistani/gizlilik-politikasi.html` ve `kamera-asistani/kullanici-sozlesmesi.html`
+**elle düzenlenmez.** Ürün sayfası ve kullanım rehberi elle düzenlenir. Yasal
+metinlerin tek kaynağı uygulamanın Android `legal_*` kaynaklarıdır; önce
+`docs/legal/` oluşturulur, sonra bu siteye taşınır:
 
     cd ../cameraassistant
+    python scripts/build_legal.py
+    python scripts/build_legal.py --check
     python scripts/build_web.py
 
-Metin değişecekse `cameraassistant/docs/legal/*.html` içinde değişir, betik
-yeniden çalıştırılır. Elle kopyalanmış üçüncü bir sürüm tutulmaz — `yasal.html`
-sayfasının kendi yazdığı kural budur.
+Metin değişecekse uygulamanın beş dildeki `legal_*` kaynakları güncellenir ve
+betikler yeniden çalıştırılır. Üretilmiş HTML dosyalarında bağımsız bir metin
+sürümü tutulmaz.
 
 Sayfalar `yasal.html` bloğundan ve ana sayfadaki karttan bağlantılı; `noindex`
 taşımıyorlar.
@@ -86,7 +90,7 @@ taşımıyorlar.
 |---|---|---|---|
 | Screen Translate | v4.3.0 | com.esarikaya.screentranslate | Play'de yayında |
 | PhoneMD | v6.1.0 (17) | com.esarikaya.phonemd | Play'de yayında |
-| Kamera Asistanı | v1.0.10 | com.esarikaya.cameraassistant | Play'de yayında |
+| Kamera Asistanı | v2.0.1 | com.esarikaya.cameraassistant | Play'de yayında |
 
 Minimum Android: 7.0 (API 24) · Kotlin + Jetpack Compose
 AdMob yayıncı: pub-4203599298513432
